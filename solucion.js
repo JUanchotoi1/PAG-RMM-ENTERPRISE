@@ -56,6 +56,19 @@ const returnedFromCheckout = new URLSearchParams(window.location.search).has('id
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
+document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+  const input = document.getElementById(toggle.getAttribute('aria-controls'));
+  if (!input) return;
+
+  toggle.addEventListener('click', () => {
+    const showPassword = input.type === 'password';
+    input.type = showPassword ? 'text' : 'password';
+    toggle.textContent = showPassword ? 'Ocultar' : 'Mostrar';
+    toggle.setAttribute('aria-label', showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    toggle.setAttribute('aria-pressed', String(showPassword));
+  });
+});
+
 function setPortalMessage(message, kind = 'info') {
   portalStatus.textContent = message;
   portalStatus.dataset.kind = kind;

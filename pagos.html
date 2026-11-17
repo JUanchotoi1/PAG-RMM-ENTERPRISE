@@ -7,8 +7,8 @@
   <meta name="description" content="Consulta tus facturas y realiza pagos de servicios RMM Enterprise desde el centro de pagos.">
   <title>Centro de pagos | RMM Enterprise</title>
   <link rel="icon" type="image/svg+xml" href="rmm-icon.svg?v=20261109-3">
-  <link rel="stylesheet" href="solucion.css?v=20261106-1">
-  <script type="module" src="solucion.js?v=20261106-1"></script>
+  <link rel="stylesheet" href="solucion.css?v=20261110-1">
+  <script type="module" src="solucion.js?v=20261110-1"></script>
 </head>
 <body>
   <header class="site-header checkout-site-header">
@@ -46,9 +46,12 @@
         <form class="portal-login-form checkout-login" id="portal-login-form" hidden>
           <p>Usa las credenciales que te compartió nuestro equipo.</p>
           <label for="portal-email">Correo electrónico</label>
-          <input id="portal-email" name="email" type="email" autocomplete="username" required>
+          <input id="portal-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
           <label for="portal-login-password">Contraseña</label>
-          <input id="portal-login-password" name="password" type="password" autocomplete="current-password" required>
+          <div class="password-field">
+            <input id="portal-login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="portal-login-password" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+          </div>
           <button class="button button-primary portal-submit" id="portal-login-submit" type="submit">Ingresar a mis facturas</button>
           <button class="portal-reset" id="portal-reset" type="button">Olvidé mi contraseña</button>
           <p class="portal-help">¿Necesitas acceso? <a href="https://wa.me/573156903200?text=Hola%2C%20necesito%20acceso%20al%20centro%20de%20pagos%20de%20RMM%20Enterprise." target="_blank" rel="noopener noreferrer">Solicítalo a nuestro equipo ↗</a></p>
@@ -57,9 +60,15 @@
         <form class="portal-login-form checkout-login" id="portal-password-update-form" hidden>
           <p>Elige una nueva contraseña para proteger el acceso a tu cuenta.</p>
           <label for="portal-password">Nueva contraseña</label>
-          <input id="portal-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <div class="password-field">
+            <input id="portal-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="portal-password" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+          </div>
           <label for="portal-confirm-password">Confirma la contraseña</label>
-          <input id="portal-confirm-password" name="password-confirmation" type="password" autocomplete="new-password" minlength="8" required>
+          <div class="password-field">
+            <input id="portal-confirm-password" name="password-confirmation" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="portal-confirm-password" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+          </div>
           <button class="button button-primary portal-submit" id="portal-password-submit" type="submit">Guardar contraseña</button>
         </form>
 
